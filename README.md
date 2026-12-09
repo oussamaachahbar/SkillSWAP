@@ -1,191 +1,514 @@
  <div align="center">
 
-# 🌿 SkillSWAP
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090B20,40:312E81,75:6D28D9,100:0891B2&height=240&section=header&text=SkillSWAP&fontSize=75&fontColor=FFFFFF&fontAlignY=38&desc=Exchange%20Skills.%20Unlock%20Your%20Universe.&descSize=17&descAlignY=58&animation=fadeIn" width="100%" />
 
-### Exchange Skills. Grow Together.
-
-**Share what you know. Learn what you love.**
-
-A skill-sharing platform where people exchange knowledge, talents and services without necessarily using money.
+<a href="https://github.com/oussamaachahbar/SkillSWAP">
+  <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=600&size=19&duration=3000&pause=1000&color=A78BFA&center=true&vCenter=true&width=600&lines=Discover+New+Skills+%F0%9F%8C%8C;Exchange+Knowledge+%F0%9F%94%84;Connect+With+Amazing+People+%E2%9C%A8;Learn.+Share.+Grow.+%F0%9F%9A%80" alt="Typing SVG" />
+</a>
 
 <br/>
 
-[![GitHub](https://img.shields.io/badge/GitHub-oussamaachahbar-181717?style=for-the-badge&logo=github)](https://github.com/oussamaachahbar)
-[![Project](https://img.shields.io/badge/Project-SkillSWAP-075B43?style=for-the-badge&logo=exchange)](https://github.com/oussamaachahbar/SkillSWAP)
-[![Status](https://img.shields.io/badge/Status-In_Development-D4A84B?style=for-the-badge)](https://github.com/oussamaachahbar/SkillSWAP)
+**A universe of knowledge. A community without limits.**
+
+Share your expertise, discover new talents, and exchange skills without traditional monetary barriers.
 
 <br/>
 
-**Discover · Connect · Exchange · Grow**
+<a href="https://github.com/oussamaachahbar/SkillSWAP">
+<img src="https://img.shields.io/badge/EXPLORE_PROJECT-7C3AED?style=for-the-badge&logo=github&logoColor=white" />
+</a>
+<a href="https://github.com/oussamaachahbar/SkillSWAP/issues">
+<img src="https://img.shields.io/badge/REPORT_ISSUE-0891B2?style=for-the-badge&logo=github&logoColor=white" />
+</a>
+
+<br/><br/>
+
+<img src="https://img.shields.io/badge/PROJECT-SaaS%20Web%20Platform-312E81?style=flat-square"/>
+<img src="https://img.shields.io/badge/ARCHITECTURE-MVC-7C3AED?style=flat-square"/>
+<img src="https://img.shields.io/badge/STATUS-In%20Development-F59E0B?style=flat-square"/>
 
 </div>
 
 ---
-
-## ✨ About SkillSWAP
-
-**SkillSWAP** is a web-based platform built around one simple idea:
-
-> Everyone has something valuable to teach, and everyone has something new to learn.
-
-Instead of paying for a service, users can exchange their skills with other members of the community.
-
-Whether you know programming, photography, graphic design, cooking or languages, SkillSWAP helps you connect with people who have complementary skills.
-
-### 🎯 Our Mission
-
-Make knowledge accessible to everyone by creating a community based on collaboration, learning and mutual support.
-
----
-
-## 🚀 Core Features
-
-| Feature | Description |
-|---|---|
-| 🔐 Authentication | Secure registration, login and password recovery |
-| 👤 User Profiles | Create and manage personal profiles |
-| 💡 Skill Management | Add, edit and delete offered skills |
-| 🔎 Smart Discovery | Search and filter skills |
-| 🔄 Skill Exchange | Request and negotiate skill-for-skill exchanges |
-| 📩 Notifications | Automatic email and in-app notifications |
-| 💬 Messaging | Communicate after accepting an exchange |
-| ⭐ Ratings & Reviews | Rate completed exchanges and leave feedback |
-| ❤️ Favorites | Save interesting profiles and skills |
-| 📊 Admin Dashboard | Monitor users, statistics and moderation |
-
----
-
-## 🔄 How SkillSWAP Works
 
 <div align="center">
 
-### Simple. Collaborative. Powerful.
+## ✦ THE IDEA BEHIND THE UNIVERSE ✦
 
 </div>
 
-**01 — Discover**
+### 🌌 What is SkillSWAP?
 
-Explore profiles and discover skills offered by other users.
+**SkillSWAP** is a skill-sharing platform designed to transform how people learn, teach, and collaborate.
 
-⬇️
+What if you could learn graphic design by teaching someone programming?
 
-**02 — Request**
+What if your knowledge could become someone else's opportunity?
 
-Choose a skill and send an exchange request.
+SkillSWAP makes this possible through a community-powered skill exchange ecosystem.
 
-⬇️
+Instead of relying exclusively on money, members exchange their abilities and knowledge through mutually beneficial collaborations.
 
-**03 — Connect**
+> "Your knowledge is your currency. Your skills are your superpower."
 
-The receiver explores your skills and selects a skill in return.
+### ✨ Our Mission
 
-⬇️
-
-**04 — Exchange**
-
-Both users connect and organize their learning sessions.
-
-⬇️
-
-**05 — Grow**
-
-Complete the exchange, share feedback and build your reputation.
+To create a world where knowledge is accessible to everyone, skills have value, and people grow together through meaningful exchanges.
 
 ---
 
-## 🎨 Application Preview
+## 🚀 THE UNIVERSE OF FEATURES
+
+<table>
+<tr>
+<td width="50%">
+
+### 🔐 Authentication
+Secure account registration, login, logout and password recovery.
+
+### 👤 User Identity
+Personal profiles with professional information and skill portfolios.
+
+### 💡 Skill Management
+Create, edit, delete and showcase your skills.
+
+### 🔎 Skill Discovery
+Explore, search and filter available skills.
+
+### 🔄 Smart Exchange
+Request a skill and select the skill you want in return.
+
+</td>
+<td width="50%">
+
+### 📩 Notifications
+Automatic email and in-app notifications.
+
+### 💬 Communication
+Messaging between users after exchange acceptance.
+
+### ⭐ Reputation System
+Ratings and comments after completed exchanges.
+
+### ❤️ Favorites
+Save interesting profiles and skills.
+
+### 📊 Administration
+Dashboard, statistics, user management and moderation.
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🔄 HOW THE EXCHANGE WORKS
 
 <div align="center">
 
-### Designed for a better learning experience
+### Five steps. Two people. Infinite possibilities.
 
 </div>
 
-| Registration | Login |
-|---|---|
-| Add your personal information and create an account. | Access your account securely. |
+```mermaid
+flowchart TD
+    A(["🌌 Discover Skills"]) --> B["👤 Explore User Profiles"]
+    B --> C["💡 Select a Skill"]
+    C --> D["📩 Send Exchange Request"]
+    D --> E["🔔 Receiver Gets Notification"]
+    E --> F["🔎 Explore Sender's Skills"]
+    F --> G{"Accept Exchange?"}
+    G -->|Yes| H["🔄 Select Skill in Return"]
+    H --> I["🤝 Exchange Confirmed"]
+    I --> J["💬 Communicate & Learn"]
+    J --> K["⭐ Complete & Rate"]
+    G -->|No| L["❌ Request Rejected"]
+    
+    style A fill:#312E81,color:#fff,stroke:#8B5CF6
+    style I fill:#075985,color:#fff,stroke:#38BDF8
+    style K fill:#166534,color:#fff,stroke:#4ADE80
+    style L fill:#7F1D1D,color:#fff,stroke:#F87171
+```
 
-| User Profile | Skill Discovery |
-|---|---|
-| Present your skills and availability. | Discover people and explore their skills. |
+### The core concept
 
-| Exchange History | Request Exchange |
-|---|---|
-| Track your exchanges. | Send and manage skill exchange requests. |
+A skill exchange follows this principle:
 
-> 📸 Screenshots will be added here as the application evolves.
+**Requested Skill ↔ Selected Return Skill**
+
+Example:
+
+- User A wants to learn English.
+- User B offers English lessons.
+- User A sends an exchange request.
+- User B explores User A's skills and selects French.
+- Both users accept the exchange.
+
+Result: English lessons ↔ French lessons.
 
 ---
 
-## 🛠️ Technology Stack
+## 🏗️ SYSTEM ARCHITECTURE — MVC
 
 <div align="center">
 
-**Frontend**
+### Clean Architecture. Clear Responsibilities.
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-
-**Backend**
-
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+**Model – View – Controller**
 
 </div>
 
+SkillSWAP is designed around the MVC architectural pattern to separate business logic, user interfaces and application control.
+
+```mermaid
+flowchart TB
+    U(["👤 USER"])
+    V["🖥️ VIEW LAYER<br/>HTML · CSS · JavaScript"]
+    C["⚙️ CONTROLLER LAYER<br/>Request Handling · Validation"]
+    M["📦 MODEL LAYER<br/>Business Logic · Data Access"]
+    DB[("🗄️ DATABASE<br/>Users · Skills · Exchanges")]
+    
+    U --> V
+    V -->|"HTTP Request"| C
+    C -->|"Read / Write"| M
+    M <-->|"SQL Operations"| DB
+    M -->|"Data"| C
+    C -->|"Response"| V
+    V --> U
+    
+    style U fill:#312E81,color:#fff,stroke:#A78BFA
+    style V fill:#1E3A8A,color:#fff,stroke:#60A5FA
+    style C fill:#5B21B6,color:#fff,stroke:#C4B5FD
+    style M fill:#075985,color:#fff,stroke:#67E8F9
+    style DB fill:#14532D,color:#fff,stroke:#4ADE80
+```
+
+### 📦 MVC Components
+
+| Layer | Responsibility |
+|---|---|
+| **Model** | Handles data, database operations and business rules. |
+| **View** | Displays the user interface using HTML, CSS and JavaScript. |
+| **Controller** | Processes requests, validates input and connects Models with Views. |
+
+### 🔁 Application Request Lifecycle
+
+1. The user interacts with a View.
+2. The request is sent to the appropriate Controller.
+3. The Controller validates the request.
+4. The Model performs the required business or database operation.
+5. The Controller receives the result.
+6. The View displays the response.
+
 ---
 
-## 📁 Project Structure
+## 📁 PROJECT STRUCTURE
+
+The following is a proposed MVC organization for the PHP application.
 
 ```text
 SkillSWAP/
 │
-├── README.md
+├── app/
+│   │
+│   ├── Controllers/
+│   │   ├── AuthController.php
+│   │   ├── UserController.php
+│   │   ├── SkillController.php
+│   │   ├── ExchangeController.php
+│   │   ├── MessageController.php
+│   │   └── AdminController.php
+│   │
+│   ├── Models/
+│   │   ├── User.php
+│   │   ├── Skill.php
+│   │   ├── ExchangeRequest.php
+│   │   ├── Exchange.php
+│   │   ├── Message.php
+│   │   ├── Notification.php
+│   │   ├── Rating.php
+│   │   └── Favorite.php
+│   │
+│   └── Views/
+│       ├── auth/
+│       ├── dashboard/
+│       ├── profiles/
+│       ├── skills/
+│       ├── exchanges/
+│       ├── messages/
+│       └── admin/
 │
-├── frontend/
-│   ├── css/
-│   ├── js/
-│   └── assets/
+├── config/
+│   └── database.php
 │
-├── backend/
+├── public/
+│   ├── index.php
+│   ├── assets/
+│   │   ├── css/
+│   │   ├── js/
+│   │   ├── images/
+│   │   └── icons/
+│   └── uploads/
 │
-└── database/
+├── routes/
+│   └── web.php
+│
+├── database/
+│   ├── migrations/
+│   └── seeders/
+│
+├── storage/
+│   └── logs/
+│
+├── docs/
+│   └── specifications/
+│
+├── .gitignore
+└── README.md
 ```
 
-*Note: This is a suggested structure. Adapt it to the actual repository structure.*
+<sub>Architecture proposal: folder names and components should be adapted to the actual implementation.</sub>
 
 ---
 
-## 👥 Project Team
+## 🗄️ DATABASE DESIGN
 
-SkillSWAP is a collaborative project developed by:
+### Conceptual Entity Relationship Diagram
 
-| Contributor | GitHub |
+```mermaid
+erDiagram
+    USER ||--o{ SKILL : offers
+    USER ||--o{ EXCHANGE_REQUEST : sends
+    USER ||--o{ EXCHANGE_REQUEST : receives
+    USER ||--o{ MESSAGE : sends
+    USER ||--o{ NOTIFICATION : receives
+    USER ||--o{ FAVORITE : saves
+    USER ||--o{ RATING : writes
+    SKILL ||--o{ EXCHANGE_REQUEST : requested
+    EXCHANGE_REQUEST ||--o| EXCHANGE : creates
+    EXCHANGE ||--o{ MESSAGE : contains
+    EXCHANGE ||--o{ RATING : receives
+
+    USER {
+        int id PK
+        string name
+        string email
+        string password
+    }
+
+    SKILL {
+        int id PK
+        int user_id FK
+        string title
+        text description
+    }
+
+    EXCHANGE_REQUEST {
+        int id PK
+        int sender_id FK
+        int receiver_id FK
+        int requested_skill_id FK
+        int selected_skill_id FK
+        string status
+    }
+
+    EXCHANGE {
+        int id PK
+        int request_id FK
+        string status
+    }
+
+    MESSAGE {
+        int id PK
+        int sender_id FK
+        int exchange_id FK
+        text content
+    }
+
+    NOTIFICATION {
+        int id PK
+        int user_id FK
+        string type
+        boolean is_read
+    }
+
+    FAVORITE {
+        int id PK
+        int user_id FK
+        int favorite_user_id FK
+    }
+
+    RATING {
+        int id PK
+        int user_id FK
+        int exchange_id FK
+        int score
+        text comment
+    }
+```
+
+<sub>Conceptual database model based on the project requirements, not a verified production database schema.</sub>
+
+---
+
+## 💻 TECHNOLOGY STACK
+
+<div align="center">
+
+### Frontend Technologies
+
+<img src="https://skillicons.dev/icons?i=html,css,js" />
+
+### Backend Technologies
+
+<img src="https://skillicons.dev/icons?i=php" />
+
+### Architecture & Tools
+
+<img src="https://skillicons.dev/icons?i=git,github,vscode" />
+
+</div>
+
+| Technology | Usage |
 |---|---|
-| Oussama Achahbar | [@oussamaachahbar](https://github.com/oussamaachahbar) |
-| Nikhil Rayaparthi | — |
-| Jebarin Micheal Raj | — |
-| Jansi Patel | — |
-| Mohammad Shafi | — |
+| HTML5 | Application structure |
+| CSS3 | Responsive styling and visual design |
+| JavaScript | Interactive user experience |
+| PHP | Server-side application logic |
+| MVC | Application architecture |
+| Git & GitHub | Version control and collaboration |
 
 ---
 
-## 🌱 Our Vision
+## 🖼️ APPLICATION SHOWCASE
 
-We believe that knowledge should be shared, not limited by financial barriers.
+<div align="center">
 
-SkillSWAP aims to transform the way people learn from each other by creating meaningful connections through skill exchange.
+### Explore the SkillSWAP Interface
 
-**Your knowledge is someone's opportunity.**
+</div>
+
+Add your actual application screenshots inside `docs/screenshots/` and use the following paths.
+
+| Interface | Preview |
+|---|---|
+| Registration | `docs/screenshots/registration.png` |
+| Login | `docs/screenshots/login.png` |
+| User Profile | `docs/screenshots/profile.png` |
+| Skill Discovery | `docs/screenshots/skill-catalog.png` |
+| Exchange History | `docs/screenshots/exchange-history.png` |
+| Request Exchange | `docs/screenshots/exchange-request.png` |
+
+Example:
+
+```html
+<div align="center">
+  <img src="docs/screenshots/skill-catalog.png" width="90%" />
+  <p><i>SkillSWAP — Skill Discovery Interface</i></p>
+</div>
+```
+
+---
+
+## ⚙️ INSTALLATION & SETUP
+
+### Prerequisites
+
+- PHP environment
+- Web server (Apache or equivalent)
+- Database system configured for the application
+- Git
+
+### Clone the repository
+
+```bash
+git clone https://github.com/oussamaachahbar/SkillSWAP.git
+
+cd SkillSWAP
+```
+
+### Configure the environment
+
+1. Configure your database connection.
+2. Set up the database according to your schema.
+3. Configure the PHP server.
+4. Open the application through its configured public entry point.
+
+<sub>Installation commands and database setup will depend on the final project implementation.</sub>
+
+---
+
+## 🔒 SECURITY & QUALITY
+
+The application is designed with the following security considerations:
+
+- Secure password hashing.
+- Server-side input validation.
+- Session-based authentication.
+- Access control for protected pages.
+- Database query protection.
+- User and content moderation.
+
+---
+
+## 👨‍🚀 THE TEAM BEHIND THE PROJECT
+
+<div align="center">
+
+### Five minds. One universe.
+
+</div>
+
+| Contributor | Role |
+|---|---|
+| **Oussama Achahbar** | Team Leader |
+| Nikhil Rayaparthi | Development Team |
+| Jebarin Micheal Raj | Development Team |
+| Jansi Patel | Development Team |
+| Mohammad Shafi | Development Team |
+
+**Project maintained by:** [@oussamaachahbar](https://github.com/oussamaachahbar)
+
+---
+
+## 🛣️ PROJECT ROADMAP
+
+- [x] Project concept and requirements
+- [x] Functional specification
+- [x] UML diagrams and UI mockups
+- [ ] Authentication and registration
+- [ ] Profile and skill management
+- [ ] Search and discovery
+- [ ] Exchange request workflow
+- [ ] Email and in-app notifications
+- [ ] Messaging system
+- [ ] Ratings and reviews
+- [ ] Administration dashboard
+- [ ] Testing and final integration
 
 ---
 
 <div align="center">
 
-### 💚 Let's exchange knowledge, not money.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0891B2,45:6D28D9,100:090B20&height=130&section=footer" width="100%"/>
 
-**Made with passion by the SkillSWAP Team**
+### 🌌 YOUR SKILLS. YOUR UNIVERSE. YOUR FUTURE.
 
-[GitHub Repository](https://github.com/oussamaachahbar/SkillSWAP) · [Report an Issue](https://github.com/oussamaachahbar/SkillSWAP/issues)
+**Knowledge grows when it is shared.**
+
+Made with 💜 by the SkillSWAP Team.
+
+<br/>
+
+<a href="https://github.com/oussamaachahbar/SkillSWAP">Repository</a>
+&nbsp; ✦ &nbsp;
+<a href="https://github.com/oussamaachahbar/SkillSWAP/issues">Issues</a>
+&nbsp; ✦ &nbsp;
+<a href="https://github.com/oussamaachahbar">Developer</a>
+
+<br/><br/>
+
+<img src="https://img.shields.io/badge/KEEP_LEARNING-7C3AED?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/KEEP_SHARING-0891B2?style=for-the-badge"/>
 
 </div>
