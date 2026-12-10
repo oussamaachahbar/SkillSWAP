@@ -1,12 +1,25 @@
+
 <?php
-$host = "localhost";
-$dbname = "skillswap";
-$username = "root";
-$password = "";
+
+$dbHost = 'localhost';
+$dbPort = '3306';
+$dbName = 'skillswap';
+$dbUser = 'root';
+$dbPassword = '';
 
 try {
-    $conn = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $db = new PDO(
+        "mysql:host=$dbHost;port=$dbPort;dbname=$dbName;charset=utf8mb4",
+        $dbUser,
+        $dbPassword,
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]
+    );
+
 } catch (PDOException $e) {
-    die("Erreur de connexion à la base de données.");
+    error_log($e->getMessage());
+    die('Database connection error.');
 }
