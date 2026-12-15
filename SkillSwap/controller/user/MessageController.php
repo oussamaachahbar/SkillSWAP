@@ -1,14 +1,4 @@
 <?php
-/*
- * SkillSwap - Chat (SKIL-25) - Controller
- * Owner: Nikhil
- * Routes (index.php):
- *   user_conversations        -> conversations()          list of chats
- *   user_messages&id=X        -> messages(X)              one chat (page)
- *   user_messages_send&id=X   -> sendMessageAjax(X)       Ajax POST: csrf, body
- *   user_messages_poll&id=X   -> pollMessages(X)          Ajax GET: after_id (or last = date)
- * Rules: only the 2 people of the exchange, only when the exchange is Accepted or Completed.
- */
 require_once "model/user/message/Message.php";
 
 class MessageController
@@ -41,8 +31,7 @@ class MessageController
         ];
     }
 
-    /* Page: list of all chats */
-    public function conversations() {
+        public function conversations() {
         $this->guard();
         $userId = $_SESSION["user_id"];
         $conversations = $this->messageModel->conversations($userId);
@@ -50,8 +39,7 @@ class MessageController
         require "view/user/message/conversations.php";
     }
 
-    /* Page: one chat */
-    public function messages($id) {
+        public function messages($id) {
         $this->guard();
         if ($id === 0) { $this->conversations(); return; }
         $userId = $_SESSION["user_id"];
@@ -80,8 +68,7 @@ class MessageController
         require "view/user/message/messages.php";
     }
 
-    /* Ajax POST: send a message */
-    public function sendMessageAjax($exchangeId) {
+        public function sendMessageAjax($exchangeId) {
         $this->guard();
         $userId = $_SESSION["user_id"];
         if ($_SERVER["REQUEST_METHOD"] !== "POST") { $this->json(["error" => "method"]); }
@@ -99,8 +86,7 @@ class MessageController
         $this->json(["ok" => 1, "id" => $newId, "created_at" => date("Y-m-d H:i:s")]);
     }
 
-    /* Ajax GET: new messages since after_id (or since date "last") */
-    public function pollMessages($exchangeId) {
+        public function pollMessages($exchangeId) {
         $this->guard();
         $userId = $_SESSION["user_id"];
         if (!$this->messageModel->exchangePourUtilisateur($exchangeId, $userId)) { $this->json(["messages" => []]); }
