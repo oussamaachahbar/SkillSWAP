@@ -50,7 +50,8 @@ class SkillController {
                 'description' => trim($_POST['description']),
                 'level'       => trim($_POST['level']),
                 'category_id' => $_POST['category_id'] ?? null,
-                'user_id'     => $userId
+                'user_id'     => $userId,
+                'is_active'   => isset($_POST['is_active']) ? 1 : 0
             ]);
             header('Location: ' . BASE_URL . '/login/myskills');
             exit;
@@ -74,7 +75,8 @@ class SkillController {
                 'name'        => trim($_POST['name']),
                 'description' => trim($_POST['description']),
                 'level'       => trim($_POST['level']),
-                'category_id' => $_POST['category_id'] ?? null
+                'category_id' => $_POST['category_id'] ?? null,
+                'is_active'   => isset($_POST['is_active']) ? 1 : 0
             ]);
             header('Location: ' . BASE_URL . '/login/myskills');
             exit;
