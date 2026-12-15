@@ -24,9 +24,7 @@ class ExportController
         $this->ratingModel   = new Rating($conn);
     }
 
-    /**
-     * Check admin access.
-     */
+
     private function guard()
     {
         if (
@@ -38,9 +36,7 @@ class ExportController
         }
     }
 
-    /**
-     * Download CSV file.
-     */
+
     private function downloadCsv($filename, $headers, $rows)
     {
         header("Content-Type: text/csv; charset=utf-8");
@@ -65,10 +61,7 @@ class ExportController
         exit;
     }
 
-    /**
-     * Download PDF containing only the table.
-     * No title and no date.
-     */
+
     private function downloadPdf($filename, $headers, $rows, $widths)
     {
         $pdf = new PdfWriter();
@@ -90,9 +83,7 @@ class ExportController
         exit;
     }
 
-    /**
-     * Export users.
-     */
+
     public function users()
     {
         $this->guard();
@@ -144,9 +135,7 @@ class ExportController
         );
     }
 
-    /**
-     * Export skills.
-     */
+
     public function skills()
     {
         $this->guard();
@@ -202,9 +191,7 @@ class ExportController
         );
     }
 
-    /**
-     * Export exchanges.
-     */
+
     public function exchanges()
     {
         $this->guard();
@@ -257,9 +244,7 @@ class ExportController
         );
     }
 
-    /**
-     * Export comments.
-     */
+
     public function comments()
     {
         $this->guard();
