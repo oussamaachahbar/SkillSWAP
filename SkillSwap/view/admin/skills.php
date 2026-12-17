@@ -1,56 +1,38 @@
-<?php
-$pageTitle = "Skills";
-require "view/layout/header.php";
-require "view/layout/sidebar.php";
-?>
-
+<?php $pageTitle = "Skills";
+require "views/layout/header.php";
+require "views/layout/sidebar.php"; ?>
 <div class="content">
-
-    <?php require "view/layout/flash.php"; ?>
-
+    <?php require "views/layout/flash.php"; ?>
     <div class="page-heading">
-        <div>
-            <p class="eyebrow">CATALOG</p>
-            <h1>Skills</h1>
-            <p class="muted"><?php echo $total; ?> skill(s) found.</p>
+
+        <div class="heading-actions">
+            <a class="btn secondary" href="index.php?page=export_skills&format=csv">Export CSV</a>
+            <a class="btn secondary" href="index.php?page=export_skills&format=pdf">Export PDF</a>
         </div>
     </div>
-
     <div class="panel">
-
         <form class="search-form" method="get">
             <input type="hidden" name="page" value="skills">
-
-            <input name="search" value="<?php echo htmlspecialchars($search); ?>" placeholder="Search by skill or owner">
-
+            <input name="search" value="<?= htmlspecialchars($search) ?>" placeholder="Search by skill or owner">
             <select name="category">
                 <option value="0">All categories</option>
-                <?php
-                foreach ($categories as $c) {
-                    echo "<option value='" . $c["id"] . "'>";
-                    echo htmlspecialchars($c["name"]);
-                    echo "</option>";
-                }
-                ?>
+                <?php foreach ($categories as $c): ?>
+                    <option value="<?= $c["id"] ?>" <?= $category == $c["id"] ? "selected" : "" ?>><?= htmlspecialchars($c["name"]) ?></option>
+                <?php endforeach; ?>
             </select>
-
             <select name="level">
                 <option value="">All levels</option>
-                <option value="Beginner">Beginner</option>
-                <option value="Intermediate">Intermediate</option>
-                <option value="Advanced">Advanced</option>
-                <option value="Expert">Expert</option>
+                <?php foreach (["Beginner", "Intermediate", "Advanced", "Expert"] as $lv): ?>
+                    <option value="<?= $lv ?>" <?= $level === $lv ? "selected" : "" ?>><?= $lv ?></option>
+                <?php endforeach; ?>
             </select>
-
             <select name="active">
-                <option value="all">All status</option>
-                <option value="active">Active only</option>
-                <option value="inactive">Inactive only</option>
+                <option value="all" <?= $active === "all" ? "selected" : "" ?>>All status</option>
+                <option value="active" <?= $active === "active" ? "selected" : "" ?>>Active only</option>
+                <option value="inactive" <?= $active === "inactive" ? "selected" : "" ?>>Inactive only</option>
             </select>
-
             <button class="btn">Filter</button>
         </form>
-
         <table>
             <thead>
                 <tr>
@@ -65,172 +47,94 @@ require "view/layout/sidebar.php";
                 </tr>
             </thead>
             <tbody>
-
-                <?php
-                if (count($skills) == 0) {
-                    echo "<tr>";
-                    echo "<td colspan='8'>No skills found.</td>";
-                    echo "</tr>";
-                }
+                <?php if (!count($skills)): ?><tr>
+                        <td colspan="8">No skills found.</td>
+                    </tr><?php endif; ?>
+                <?php foreach ($skills as $s):
+                    $sid = (int)$s["id"];
+                    $name = $s["name"];
+                    $owner = $s["owner_first"] . " " . $s["owner_last"];
+                    $cat = $s["category_name"] ?? "-";
+                    $lvl = $s["level"];
+                    $cls = level_badge($lvl);
+                    $created = $s["created_at"];
+                    $active = (int)$s["is_active"];
                 ?>
-
-                <?php
-                foreach ($skills as $s) {
-
-                    echo "<tr>";
-
-                    echo "<td>" . $s["id"] . "</td>";
-
-                    echo "<td><strong>" . htmlspecialchars($s["name"]) . "</strong></td>";
-
-                    $ownerName = $s["owner_first"] . " " . $s["owner_last"];
-                    echo "<td>" . htmlspecialchars($ownerName) . "</td>";
-
-                    $categoryName = $s["category_name"] ?? "-";
-                    echo "<td>" . htmlspecialchars($categoryName) . "</td>";
-
-                    $badgeClass = level_badge($s["level"]);
-                    echo "<td><span class='level-badge " . $badgeClass . "'>" . htmlspecialchars($s["level"]) . "</span></td>";
-
-                    echo "<td>";
-                    if ($s["is_active"] == 1) {
-                        echo "<span class='status active'>Active</span>";
-                    } else {
-                        echo "<span class='status blocked'>Inactive</span>";
-                    }
-                    echo "</td>";
-
-                    echo "<td>" . htmlspecialchars($s["created_at"]) . "</td>";
-
-                    echo "<td>";
-
-                ?>
-
-                    <button type="button" class="btn small secondary" onclick="showSkill(<?php echo $s['id']; ?>)">Details</button>
-
-                    <form method="post" class="inline-form" onsubmit="return confirm('Confirm?');">
-                        <?php echo csrf_field(); ?>
-                        <input type="hidden" name="action" value="toggle">
-                        <input type="hidden" name="id" value="<?php echo $s['id']; ?>">
-                        <?php
-                        if ($s["is_active"] == 1) {
-                            echo "<input type='hidden' name='active' value='0'>";
-                            echo "<button class='btn small secondary'>Deactivate</button>";
-                        } else {
-                            echo "<input type='hidden' name='active' value='1'>";
-                            echo "<button class='btn small'>Activate</button>";
-                        }
-                        ?>
-                    </form>
-
-                    <form method="post" class="inline-form" onsubmit="return confirm('Delete this skill?');">
-                        <?php echo csrf_field(); ?>
-                        <input type="hidden" name="action" value="delete">
-                        <input type="hidden" name="id" value="<?php echo $s['id']; ?>">
-                        <button class="btn small danger">Delete</button>
-                    </form>
-
-                <?php
-
-                    echo "</td>";
-
-                    echo "</tr>";
-                }
-                ?>
-
+                    <tr>
+                        <td><?= $sid ?></td>
+                        <td><strong><?= htmlspecialchars($name) ?></strong></td>
+                        <td><?= htmlspecialchars($owner) ?></td>
+                        <td><?= htmlspecialchars($cat) ?></td>
+                        <td><span class="level-badge <?= $cls ?>"><?= htmlspecialchars($lvl) ?></span></td>
+                        <td><?php if ($active): ?><span class="status active">Active</span>
+                            <?php else: ?><span class="status blocked">Inactive</span><?php endif; ?></td>
+                        <td><?= htmlspecialchars($created) ?></td>
+                        <td>
+                            <button type="button" class="btn small secondary" onclick="showSkill(<?= $sid ?>)">Details</button>
+                            <form method="post" class="inline-form" onsubmit="return confirm('Confirm?');">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="action" value="toggle">
+                                <input type="hidden" name="id" value="<?= $sid ?>">
+                                <?php if ($active): ?>
+                                    <input type="hidden" name="active" value="0"><button class="btn small secondary">Deactivate</button>
+                                <?php else: ?>
+                                    <input type="hidden" name="active" value="1"><button class="btn small">Activate</button>
+                                <?php endif; ?>
+                            </form>
+                            <form method="post" class="inline-form" onsubmit="return confirm('Delete this skill?');">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="id" value="<?= $sid ?>">
+                                <button class="btn small danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
-
-        <?php
-        if ($pages > 1) {
-
-            $baseUrl = "index.php?page=skills";
-            $baseUrl = $baseUrl . "&search=" . urlencode($search);
-            $baseUrl = $baseUrl . "&category=" . $category;
-            $baseUrl = $baseUrl . "&level=" . urlencode($level);
-            $baseUrl = $baseUrl . "&active=" . urlencode($active);
-
-            echo "<div class='pagination'>";
-
-            for ($i = 1; $i <= $pages; $i++) {
-                if ($i == $page) {
-                    echo "<span class='current'>" . $i . "</span>";
-                } else {
-                    echo "<a href='" . $baseUrl . "&p=" . $i . "'>" . $i . "</a>";
-                }
-            }
-
-            echo "</div>";
-        }
-        ?>
-
+        <?php if ($pages > 1):
+            $baseUrl = "index.php?page=skills&search=" . urlencode($search) . "&category=$category&level=" . urlencode($level) . "&active=" . urlencode($active); ?>
+            <div class="pagination"><?php for ($i = 1; $i <= $pages; $i++): ?>
+                    <?php if ($i == $page): ?><span class="current"><?= $i ?></span>
+                    <?php else: ?><a href="<?= $baseUrl ?>&p=<?= $i ?>"><?= $i ?></a><?php endif; ?>
+                <?php endfor; ?></div>
+        <?php endif; ?>
     </div>
 </div>
-
 <div id="skillModal" class="modal">
     <div class="modal-content">
         <span class="modal-close" onclick="closeModal('skillModal')">&times;</span>
         <div id="skillModalBody">Loading...</div>
     </div>
 </div>
-
 <script>
     function showSkill(id) {
-
-        var modal = document.getElementById("skillModal");
-        var body = document.getElementById("skillModalBody");
-
-        modal.style.display = "block";
-        body.innerHTML = "Loading...";
-
-        fetch("index.php?page=skill_json&id=" + id)
-            .then(function(response) {
-                return response.json();
-            })
-            .then(function(data) {
-
-                if (data.error) {
-                    body.innerHTML = "Not found.";
-                    return;
-                }
-
-                var s = data.skill;
-                var html = "";
-
-                html = html + "<h2>" + s.name + "</h2>";
-                html = html + "<p><strong>Owner:</strong> " + s.owner + "</p>";
-                html = html + "<p><strong>Email:</strong> " + s.owner_email + "</p>";
-
-                var cat = s.category_name || "-";
-                html = html + "<p><strong>Category:</strong> " + cat + "</p>";
-
-                html = html + "<p><strong>Level:</strong> " + s.level + "</p>";
-
-                if (s.is_active == 1) {
-                    html = html + "<p><strong>Status:</strong> <span class='status active'>Active</span></p>";
-                } else {
-                    html = html + "<p><strong>Status:</strong> <span class='status blocked'>Inactive</span></p>";
-                }
-
-                html = html + "<p><strong>Created:</strong> " + s.created_at + "</p>";
-                html = html + "<hr style='border:0;border-top:1px solid #eeeeee;margin:16px 0'>";
-
-                if (s.description) {
-                    html = html + "<p><strong>Description:</strong><br>" + s.description + "</p>";
-                } else {
-                    html = html + "<p><strong>Description:</strong><br><em>No description.</em></p>";
-                }
-
-                body.innerHTML = html;
-            })
-            .catch(function() {
-                body.innerHTML = "Loading error.";
-            });
+        const m = document.getElementById("skillModal"),
+            b = document.getElementById("skillModalBody");
+        m.style.display = "block";
+        b.innerHTML = "Loading...";
+        fetch("index.php?page=skill_json&id=" + id).then(r => r.json()).then(d => {
+            if (d.error) {
+                b.innerHTML = "Not found.";
+                return;
+            }
+            const s = d.skill;
+            let h = "";
+            h += "<h2>" + s.name + "</h2>";
+            h += "<p><strong>Owner:</strong> " + s.owner + "</p>";
+            h += "<p><strong>Email:</strong> " + s.owner_email + "</p>";
+            h += "<p><strong>Category:</strong> " + (s.category_name || "-") + "</p>";
+            h += "<p><strong>Level:</strong> " + s.level + "</p>";
+            h += "<p><strong>Status:</strong> " + (s.is_active == 1 ? "<span class='status active'>Active</span>" : "<span class='status blocked'>Inactive</span>") + "</p>";
+            h += "<p><strong>Created:</strong> " + s.created_at + "</p>";
+            h += "<hr style='border:0;border-top:1px solid #eee;margin:16px 0'>";
+            h += "<p><strong>Description:</strong><br>" + (s.description || "<em>No description.</em>") + "</p>";
+            b.innerHTML = h;
+        }).catch(() => b.innerHTML = "Loading error.");
     }
 
     function closeModal(id) {
         document.getElementById(id).style.display = "none";
     }
 </script>
-
-<?php require "view/layout/footer.php"; ?>
+<?php require "views/layout/footer.php"; ?>

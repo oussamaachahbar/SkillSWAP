@@ -1,6 +1,6 @@
-<?php $pageTitle = "Historique"; require "view/layout/header.php"; require "view/layout/sidebar.php"; ?>
+<?php $pageTitle = "Historique"; require "views/layout/header.php"; require "views/layout/sidebar.php"; ?>
 <div class="content">
-<?php require "view/layout/flash.php"; ?>
+<?php require "views/layout/flash.php"; ?>
 <div class="page-heading">
     <div><p class="eyebrow">ACTIVITÉ</p><h1>Historique des échanges</h1><p class="muted">Historique global des échanges SkillSwap.</p></div>
 </div>
@@ -35,4 +35,4 @@
 <?= pagination_links($page, $pages, "index.php?page=history&status=".urlencode($status)) ?>
 </div>
 </div>
-<?php require "view/layout/footer.php"; ?>
+<?php require "views/layout/footer.php"; ?>

@@ -1,257 +1,200 @@
 <?php
 $pageTitle = "Users";
-require "view/layout/header.php";
-require "view/layout/sidebar.php";
+require "views/layout/header.php";
+require "views/layout/sidebar.php";
 ?>
 
 <div class="content">
-
-    <?php require "view/layout/flash.php"; ?>
+    <?php require "views/layout/flash.php"; ?>
 
     <div class="page-heading">
+        <h2>Users</h2>
 
-        <div>
-            <p class="eyebrow">MANAGEMENT</p>
-            <h1>Users</h1>
-            <p class="muted">View and manage accounts.</p>
+        <div class="heading-actions">
+            <a class="btn secondary" href="index.php?page=export_users&format=csv">Export CSV</a>
+            <a class="btn secondary" href="index.php?page=export_users&format=pdf">Export PDF</a>
+        </div>
+    </div>
+
+    <div class="panel" id="addUserPanel" style="display:none; margin-bottom:20px;">
+        <div class="page-heading">
+            <h3>Add New User</h3>
+            <button type="button" class="btn secondary" onclick="toggleAddUser()">Cancel</button>
         </div>
 
-        <a class="btn" href="index.php?page=user_add">+ Add user</a>
 
     </div>
 
     <div class="panel">
-
-        <form class="search-form" method="get">
-
+        <form method="GET" action="index.php" class="search-form">
             <input type="hidden" name="page" value="users">
 
-            <input name="search" value="<?php echo htmlspecialchars($search); ?>" placeholder="Search by name or email">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search users..."
+                value="<?= e($_GET['search'] ?? '') ?>">
 
-            <select name="filter">
-                <option value="all">All</option>
-                <option value="active">Active</option>
-                <option value="blocked">Blocked</option>
+            <select name="status">
+                <option value="">All statuses</option>
+                <option value="active" <?= ($_GET['status'] ?? '') === 'active' ? 'selected' : '' ?>>Active</option>
+                <option value="blocked" <?= ($_GET['status'] ?? '') === 'blocked' ? 'selected' : '' ?>>Blocked</option>
             </select>
 
-            <button class="btn">Filter</button>
-
+            <button type="submit" class="btn">Search</button>
         </form>
 
-        <table>
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Registered</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
 
-            <thead>
-                <tr>
-                    <th>User</th>
-                    <th>Email</th>
-                    <th>Registered</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
+                <tbody>
+                    <?php if (!empty($users)): ?>
+                        <?php foreach ($users as $user): ?>
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="avatar-mini">
+                                            <?= strtoupper(substr($user['first_name'] ?? 'U', 0, 1)) ?>
+                                        </div>
+                                        <span><?= e(($user['first_name'] ?? '') . ' ' . ($user['last_name'] ?? '')) ?></span>
+                                    </div>
+                                </td>
 
-            <tbody>
+                                <td><?= e($user['email']) ?></td>
 
-                <?php
-                if (count($users) == 0) {
-                    echo "<tr>";
-                    echo "<td colspan='5'>No users found.</td>";
-                    echo "</tr>";
-                }
-                ?>
+                                <td>
+                                    <?= !empty($user['created_at']) ? e(date('d/m/Y', strtotime($user['created_at']))) : '-' ?>
+                                </td>
 
-                <?php
-                foreach ($users as $u) {
+                                <td>
+                                    <?php if ((int) $user['is_blocked'] === 1): ?>
+                                        <span class="status blocked">Blocked</span>
+                                    <?php else: ?>
+                                        <span class="status active">Active</span>
+                                    <?php endif; ?>
+                                </td>
 
-                    $userId       = $u["id"];
-                    $firstName    = $u["first_name"];
-                    $lastName     = $u["last_name"];
-                    $email        = $u["email"];
-                    $createdAt    = $u["created_at"];
-                    $avatarPath   = $u["avatar_path"];
-                    $isBlocked    = $u["is_blocked"];
+                                <td>
+                                    <div class="heading-actions">
+                                        <button type="button" class="btn secondary" onclick="showUser(<?= (int) $user['id'] ?>)">Details</button>
 
-                    $fullName     = $firstName . " " . $lastName;
-                    $firstLetter  = strtoupper(substr($firstName, 0, 1));
+                                        <form method="POST" action="index.php?page=user_toggle_block">
+                                            <?= csrf_field() ?>
+                                            <input type="hidden" name="id" value="<?= (int) $user['id'] ?>">
+                                            <button type="submit" class="btn secondary">
+                                                <?= (int) $user['is_blocked'] === 1 ? 'Unblock' : 'Block' ?>
+                                            </button>
+                                        </form>
 
-                    echo "<tr>";
+                                        <form method="POST" action="index.php?page=user_delete" onsubmit="return confirm('Are you sure you want to delete this user?')">
+                                            <?= csrf_field() ?>
+                                            <input type="hidden" name="id" value="<?= (int) $user['id'] ?>">
+                                            <button type="submit" class="btn danger">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="5" style="text-align:center;">No users found.</td>
+                        </tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
 
-                    echo "<td>";
-                    echo "<div class='user-cell'>";
-
-                    if (!empty($avatarPath)) {
-                        echo "<img src='" . htmlspecialchars($avatarPath) . "' class='avatar-mini'>";
-                    } else {
-                        echo "<div class='avatar-mini avatar-empty'>";
-                        echo htmlspecialchars($firstLetter);
-                        echo "</div>";
-                    }
-
-                    echo "<span>" . htmlspecialchars($fullName) . "</span>";
-
-                    echo "</div>";
-                    echo "</td>";
-
-                    echo "<td>" . htmlspecialchars($email) . "</td>";
-                    echo "<td>" . htmlspecialchars($createdAt) . "</td>";
-
-                    echo "<td>";
-                    if ($isBlocked == 1) {
-                        echo "<span class='status blocked'>Blocked</span>";
-                    } else {
-                        echo "<span class='status active'>Active</span>";
-                    }
-                    echo "</td>";
-
-                    echo "<td>";
-
-                ?>
-
-                    <button type="button" class="btn small secondary" onclick="showUser(<?php echo $userId; ?>)">Details</button>
-
-                    <a class="btn small" href="index.php?page=user_edit&id=<?php echo $userId; ?>">Edit</a>
-
-                    <form method="post" class="inline-form" onsubmit="return confirm('Delete this user?');">
-                        <?php echo csrf_field(); ?>
-                        <input type="hidden" name="action" value="delete">
-                        <input type="hidden" name="id" value="<?php echo $userId; ?>">
-                        <button class="btn small danger">Delete</button>
-                    </form>
-
-                    <form method="post" class="inline-form" onsubmit="return confirm('Confirm?');">
-                        <?php echo csrf_field(); ?>
-                        <input type="hidden" name="action" value="block">
-                        <input type="hidden" name="id" value="<?php echo $userId; ?>">
-
-                        <?php
-                        if ($isBlocked == 1) {
-                            echo "<input type='hidden' name='blocked' value='0'>";
-                            echo "<button class='btn small secondary'>Unblock</button>";
-                        } else {
-                            echo "<input type='hidden' name='blocked' value='1'>";
-                            echo "<button class='btn small danger'>Block</button>";
-                        }
-                        ?>
-
-                    </form>
-
-                <?php
-
-                    echo "</td>";
-
-                    echo "</tr>";
-                }
-                ?>
-
-            </tbody>
-        </table>
-
-        <?php
-        if ($pages > 1) {
-
-            $baseUrl = "index.php?page=users";
-            $baseUrl = $baseUrl . "&search=" . urlencode($search);
-            $baseUrl = $baseUrl . "&filter=" . urlencode($filter);
-
-            echo "<div class='pagination'>";
-
-            for ($i = 1; $i <= $pages; $i++) {
-                if ($i == $page) {
-                    echo "<span class='current'>" . $i . "</span>";
-                } else {
-                    echo "<a href='" . $baseUrl . "&p=" . $i . "'>" . $i . "</a>";
-                }
-            }
-
-            echo "</div>";
-        }
-        ?>
-
+        <?php if (isset($totalPages) && $totalPages > 1): ?>
+            <div class="pagination">
+                <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                    <a
+                        class="<?= ($currentPage ?? 1) == $i ? 'active' : '' ?>"
+                        href="index.php?page=users&p=<?= $i ?>&search=<?= urlencode($_GET['search'] ?? '') ?>&status=<?= urlencode($_GET['status'] ?? '') ?>">
+                        <?= $i ?>
+                    </a>
+                <?php endfor; ?>
+            </div>
+        <?php endif; ?>
     </div>
 </div>
 
 <div id="userModal" class="modal">
     <div class="modal-content">
-        <span class="modal-close" onclick="closeModal('userModal')">&times;</span>
-        <div id="userModalBody">Loading...</div>
+        <button type="button" class="modal-close" onclick="closeModal()">×</button>
+        <div id="userDetails"></div>
     </div>
 </div>
 
 <script>
+    function toggleAddUser() {
+        const panel = document.getElementById('addUserPanel');
+        panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+
+        if (panel.style.display === 'block') {
+            panel.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    }
+
     function showUser(id) {
-
-        var modal = document.getElementById("userModal");
-        var body = document.getElementById("userModalBody");
-
-        modal.style.display = "block";
-        body.innerHTML = "Loading...";
-
-        fetch("index.php?page=user_json&id=" + id)
-            .then(function(response) {
+        fetch('index.php?page=user_json&id=' + encodeURIComponent(id))
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Unable to load user');
+                }
                 return response.json();
             })
-            .then(function(data) {
+            .then(user => {
+                const details = document.getElementById('userDetails');
 
-                if (data.error) {
-                    body.innerHTML = "Not found.";
-                    return;
-                }
+                details.innerHTML = `
+                <h3>User Details</h3>
+                <p><strong>Name:</strong> ${escapeHtml(user.first_name || '')} ${escapeHtml(user.last_name || '')}</p>
+                <p><strong>Email:</strong> ${escapeHtml(user.email || '')}</p>
+                <p><strong>Role:</strong> ${escapeHtml(user.role || '')}</p>
+                <p><strong>Status:</strong> ${Number(user.is_blocked) === 1 ? 'Blocked' : 'Active'}</p>
+                <p><strong>Registered:</strong> ${escapeHtml(user.created_at || '')}</p>
+            `;
 
-                var u = data.user;
-                var p = data.profile;
-                var html = "";
-
-                if (p.avatar) {
-                    html = html + "<div style='text-align:center;margin-bottom:14px'>";
-                    html = html + "<img src='" + p.avatar + "' class='avatar-large'>";
-                    html = html + "</div>";
-                }
-
-                var fullName = u.first_name + " " + u.last_name;
-                html = html + "<h2 style='text-align:center'>" + fullName + "</h2>";
-
-                html = html + "<p><strong>Email:</strong> " + u.email + "</p>";
-                html = html + "<p><strong>Registered:</strong> " + u.created_at + "</p>";
-
-                if (u.is_blocked == 1) {
-                    html = html + "<p><strong>Status:</strong> <span class='status blocked'>Blocked</span></p>";
-                } else {
-                    html = html + "<p><strong>Status:</strong> <span class='status active'>Active</span></p>";
-                }
-
-                if (p.location) {
-                    html = html + "<p><strong>Location:</strong> " + p.location + "</p>";
-                }
-
-                if (p.phone) {
-                    html = html + "<p><strong>Phone:</strong> " + p.phone + "</p>";
-                }
-
-                if (p.bio) {
-                    html = html + "<p><strong>Bio:</strong> " + p.bio + "</p>";
-                }
-
-                html = html + "<hr style='border:0;border-top:1px solid #eeeeee;margin:16px 0'>";
-
-                html = html + "<p><strong>Skills:</strong> " + data.skills_count + "</p>";
-                html = html + "<p><strong>Exchanges:</strong> " + data.exchanges_count + "</p>";
-
-                if (data.avg > 0) {
-                    html = html + "<p><strong>Average rating:</strong> " + data.avg + "/5 (" + data.ratings_count + " reviews)</p>";
-                } else {
-                    html = html + "<p><strong>Average rating:</strong> None</p>";
-                }
-
-                body.innerHTML = html;
+                document.getElementById('userModal').style.display = 'flex';
             })
-            .catch(function() {
-                body.innerHTML = "Loading error.";
+            .catch(() => {
+                alert('Unable to load user details.');
             });
     }
 
-    function closeModal(id) {
-        document.getElementById(id).style.display = "none";
+    function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, character => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        })[character]);
     }
+
+    function closeModal() {
+        document.getElementById('userModal').style.display = 'none';
+    }
+
+    window.addEventListener('click', function(event) {
+        const modal = document.getElementById('userModal');
+
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
 </script>
 
-<?php require "view/layout/footer.php"; ?>
+<?php require "views/layout/footer.php"; ?>
